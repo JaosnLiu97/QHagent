@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6f9"/><stop offset="1" stop-color="#e5edf3"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#50606b" flood-opacity=".25"/></filter>
+    <style>.city{font:700 30px "Microsoft YaHei",Arial;fill:#65717b;opacity:.55}.label{font:700 17px "Microsoft YaHei",Arial;fill:#fff}.poi{font:600 17px "Microsoft YaHei",Arial;fill:#435463}.small{font:600 14px "Microsoft YaHei",Arial;fill:#5e6c76}.risk{font:800 18px "Microsoft YaHei",Arial;fill:#6b4300}</style>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <path d="M0 95 C185 45 336 90 510 55 C694 18 844 67 1015 96 C1090 109 1155 100 1200 78 L1200 0 L0 0Z" fill="#d6e3c4"/>
+  <path d="M0 590 C156 536 298 565 430 520 C570 472 700 526 842 590 C990 656 1100 625 1200 578 L1200 760 L0 760Z" fill="#cdddc9"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#d47b32" stroke-width="17"/>
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#f2b35e" stroke-width="7"/>
+    <path d="M120 635 C248 566 382 535 502 470 C624 404 690 360 790 323 C896 284 1044 287 1220 315" stroke="#e2b947" stroke-width="10"/>
+    <path d="M120 635 C248 566 382 535 502 470 C624 404 690 360 790 323 C896 284 1044 287 1220 315" stroke="#fff1a6" stroke-width="4"/>
+    <path d="M530 418 L640 364 L770 318" stroke="#ff8a28" stroke-width="20" stroke-dasharray="28 16"/>
+    <path d="M530 418 L640 364 L770 318" stroke="#ffd18a" stroke-width="7" stroke-dasharray="18 12"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="701" y="185" width="50" height="26" rx="5" fill="#238b73"/><text x="726" y="204" text-anchor="middle" class="label">G45</text>
+    <rect x="524" y="386" width="96" height="34" rx="7" fill="#ffb020"/><text x="572" y="409" text-anchor="middle" class="label">施工合流</text>
+  </g>
+  <text x="574" y="540" class="city">顺义</text>
+  <text x="646" y="348" class="risk">前方施工合流</text>
+  <text x="646" y="374" class="small">历史事故多发 · 车流降速</text>
+  <text x="742" y="316" class="small" transform="rotate(-52 742 316)">G45 京承高速</text>
+  <text x="82" y="690" class="poi">来广营危化仓</text>
+  <text x="1002" y="116" class="poi">怀柔中转站</text>
+  <rect x="22" y="22" width="280" height="78" rx="12" fill="#ffffff" opacity=".74"/>
+  <text x="44" y="55" class="poi">场景3 施工预警</text>
+  <text x="44" y="82" class="small">声光预警，提前减速</text>
+</svg>

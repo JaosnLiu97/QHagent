@@ -1,0 +1,19 @@
+
+> intelligent-escort-dashboard@0.0.0 dev
+> vite --host 127.0.0.1
+
+[2m13:51:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+
+  [32m[1mVITE[22m v8.0.8[39m  [2mready in [0m[1m590[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/views/CloudDashboard.vue, /src/components/layout/StatusBar.vue, /src/components/pre-departure/PreDeparture.vue, /src/components/overview/OverviewStats.vue, /src/components/driver/DriverProfile.vue, /src/components/map/MainMap.vue, /src/components/layout/HeaderBar.vue, /src/components/warning/WarningPanel.vue, /src/components/scenario/ScenarioControl.vue, /src/components/agent/AgentDecision.vue, /src/components/driver/DriverProfileDetail.vue[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/map/MainMap.vue[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/views/CloudDashboard.vue, /src/components/layout/StatusBar.vue, /src/components/pre-departure/PreDeparture.vue, /src/components/overview/OverviewStats.vue, /src/components/driver/DriverProfile.vue, /src/components/map/MainMap.vue, /src/components/layout/HeaderBar.vue, /src/components/warning/WarningPanel.vue, /src/components/scenario/ScenarioControl.vue, /src/components/agent/AgentDecision.vue, /src/components/driver/DriverProfileDetail.vue[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/agent/AgentDecision.vue, /src/components/agent/AgentDecision.vue?vue&type=style&index=0&scoped=f7e257b8&lang.css[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/architecture/ArchitectureDiagram.vue, /src/components/architecture/ArchitectureDiagram.vue?vue&type=style&index=0&scoped=5e3f3035&lang.css[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/map/MainMap.vue, /src/components/map/MainMap.vue?vue&type=style&index=0&scoped=60086892&lang.css[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/scenario/ScenarioControl.vue, /src/components/scenario/ScenarioControl.vue?vue&type=style&index=0&scoped=edc5dd8a&lang.css[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/warning/WarningPanel.vue, /src/components/warning/WarningPanel.vue?vue&type=style&index=0&scoped=4a5810ce&lang.css[22m
+[2m14:21:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/views/CloudDashboard.vue, /src/views/CloudDashboard.vue?vue&type=style&index=0&lang.css[22m

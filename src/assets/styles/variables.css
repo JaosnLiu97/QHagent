@@ -1,0 +1,41 @@
+:root {
+  /* 背景色系 */
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-panel: #1a2332;
+  --bg-panel-hover: #1e2a3d;
+
+  /* 主色调 */
+  --accent-primary: #00d4ff;
+  --accent-secondary: #00ffa3;
+  --accent-glow: rgba(0, 212, 255, 0.15);
+
+  /* 预警四色 */
+  --warning-l1: #3b82f6;
+  --warning-l2: #eab308;
+  --warning-l3: #f97316;
+  --warning-l4: #ef4444;
+
+  /* 状态色 */
+  --status-normal: #22c55e;
+  --status-warning: #eab308;
+  --status-danger: #ef4444;
+  --status-offline: #6b7280;
+
+  /* 文字色 */
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-bright: #ffffff;
+
+  /* 边框 */
+  --border-color: #1e3a5f;
+  --border-glow: rgba(0, 212, 255, 0.3);
+  --border-radius: 8px;
+
+  /* 尺寸 */
+  --header-height: 60px;
+  --footer-height: 40px;
+  --panel-padding: 12px;
+  --panel-gap: 10px;
+}

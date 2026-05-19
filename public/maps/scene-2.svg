@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf8ff"/><stop offset="1" stop-color="#e8f1f6"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#50606b" flood-opacity=".23"/></filter>
+    <style>.city{font:700 30px "Microsoft YaHei",Arial;fill:#65717b;opacity:.55}.label{font:700 17px "Microsoft YaHei",Arial;fill:#fff}.poi{font:600 17px "Microsoft YaHei",Arial;fill:#435463}.small{font:600 14px "Microsoft YaHei",Arial;fill:#5e6c76}.risk{font:800 18px "Microsoft YaHei",Arial;fill:#0f3d56}</style>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <path d="M0 98 C176 46 348 82 512 52 C705 18 848 70 1016 98 C1096 112 1154 98 1200 80 L1200 0 L0 0Z" fill="#c7e1bb"/>
+  <path d="M-10 560 C114 512 248 546 378 518 C540 482 692 522 848 586 C1004 650 1104 612 1210 560 L1210 760 L-10 760Z" fill="#c8e0c4"/>
+  <path d="M135 560 C272 498 382 515 474 594 C540 650 616 670 720 620 C806 579 880 584 955 642 C1034 704 1110 704 1200 660 L1200 760 L135 760Z" fill="#9ed0d8" opacity=".72"/>
+  <ellipse cx="323" cy="575" rx="238" ry="118" fill="#77c6dd" opacity=".26" stroke="#2aa4c8" stroke-width="3"/>
+  <ellipse cx="323" cy="575" rx="150" ry="76" fill="#77c6dd" opacity=".22" stroke="#2aa4c8" stroke-width="2"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#d47b32" stroke-width="17"/>
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#f2b35e" stroke-width="7"/>
+    <path d="M80 640 C210 592 346 552 488 486 C651 410 784 352 946 312 C1040 289 1134 285 1220 296" stroke="#e2b947" stroke-width="10"/>
+    <path d="M80 640 C210 592 346 552 488 486 C651 410 784 352 946 312 C1040 289 1134 285 1220 296" stroke="#fff1a6" stroke-width="4"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="701" y="185" width="50" height="26" rx="5" fill="#238b73"/><text x="726" y="204" text-anchor="middle" class="label">G45</text>
+    <rect x="372" y="452" width="66" height="28" rx="5" fill="#199e7a"/><text x="405" y="472" text-anchor="middle" class="label">G4501</text>
+  </g>
+  <text x="574" y="540" class="city">顺义</text>
+  <text x="190" y="600" class="risk">水源地缓冲区</text>
+  <text x="214" y="628" class="small">夜间低照度 · 谨慎通过</text>
+  <text x="742" y="316" class="small" transform="rotate(-52 742 316)">G45 京承高速</text>
+  <text x="82" y="690" class="poi">来广营危化仓</text>
+  <text x="1002" y="116" class="poi">怀柔中转站</text>
+  <rect x="22" y="22" width="280" height="78" rx="12" fill="#ffffff" opacity=".72"/>
+  <text x="44" y="55" class="poi">场景2 环境提示</text>
+  <text x="44" y="82" class="small">经过水源地缓冲区</text>
+</svg>

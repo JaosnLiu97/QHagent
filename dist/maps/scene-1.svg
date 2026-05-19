@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf7ff"/><stop offset="1" stop-color="#e4eef5"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#586674" flood-opacity=".24"/></filter>
+    <style>.city{font:700 30px "Microsoft YaHei",Arial;fill:#65717b;opacity:.55}.label{font:700 17px "Microsoft YaHei",Arial;fill:#fff}.poi{font:600 17px "Microsoft YaHei",Arial;fill:#435463}.small{font:600 14px "Microsoft YaHei",Arial;fill:#5e6c76}</style>
+  </defs>
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <path d="M0 84 C190 42 356 94 520 54 C705 10 854 50 1030 92 C1108 111 1160 106 1200 92 L1200 0 L0 0Z" fill="#c8dfb8"/>
+  <path d="M0 585 C126 531 246 575 385 548 C547 516 682 563 850 620 C991 668 1102 625 1200 590 L1200 760 L0 760Z" fill="#c6dfc5"/>
+  <path d="M960 -20 C950 112 984 214 1036 310 C1084 400 1088 520 1046 735" stroke="#91cae7" stroke-width="24" fill="none" opacity=".65"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-20 422 C155 397 296 409 430 380 C580 348 730 300 915 254 C1022 227 1114 220 1220 228" stroke="#d0d8df" stroke-width="6"/>
+    <path d="M-20 548 C143 522 325 501 495 448 C652 399 790 368 968 370 C1072 371 1140 389 1220 412" stroke="#d0d8df" stroke-width="5"/>
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#d47b32" stroke-width="17"/>
+    <path d="M245 740 C328 610 420 494 540 382 C664 266 741 146 834 -20" stroke="#f2b35e" stroke-width="7"/>
+    <path d="M88 640 C210 592 346 552 488 486 C651 410 784 352 946 312 C1040 289 1134 285 1220 296" stroke="#e2b947" stroke-width="10"/>
+    <path d="M88 640 C210 592 346 552 488 486 C651 410 784 352 946 312 C1040 289 1134 285 1220 296" stroke="#fff1a6" stroke-width="4"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="701" y="185" width="50" height="26" rx="5" fill="#238b73"/><text x="726" y="204" text-anchor="middle" class="label">G45</text>
+    <rect x="372" y="452" width="66" height="28" rx="5" fill="#199e7a"/><text x="405" y="472" text-anchor="middle" class="label">G4501</text>
+  </g>
+  <text x="176" y="178" class="city">昌平</text>
+  <text x="574" y="540" class="city">顺义</text>
+  <text x="920" y="210" class="city">怀柔</text>
+  <text x="742" y="316" class="small" transform="rotate(-52 742 316)">G45 京承高速</text>
+  <text x="316" y="576" class="small">机场北线</text>
+  <text x="82" y="690" class="poi">来广营危化仓</text>
+  <text x="1002" y="116" class="poi">怀柔中转站</text>
+  <rect x="22" y="22" width="265" height="78" rx="12" fill="#ffffff" opacity=".72"/>
+  <text x="44" y="55" class="poi">场景1 正常通行</text>
+  <text x="44" y="82" class="small">路线清晰，低风险巡航</text>
+</svg>
