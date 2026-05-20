@@ -1,37 +1,60 @@
 <template>
   <div class="terminal-camera">
-    <div class="camera-cell" :class="{ 'has-warning': hasDMSWarning }">
-      <video v-if="dmsVideoReady" class="video-feed" :src="dmsVideoPath" autoplay muted loop playsinline></video>
-      <canvas v-else ref="dmsRef"></canvas>
-      <div class="video-badge">可接入真实 DMS 视频</div>
-      <div class="cell-label">DMS 驾驶员监控</div>
+    <div class="camera-cell" :class="{ 'has-warning': hasDMSWarning, fallback: dmsState === 'fallback' }">
+      <video
+        ref="dmsVideoRef"
+        class="video-feed"
+        :class="{ hidden: dmsState === 'fallback' }"
+        muted
+        autoplay
+        playsinline
+      />
+      <canvas ref="dmsRef" :class="{ hidden: dmsState !== 'fallback' }"></canvas>
+      <div class="video-badge" :class="dmsState">{{ dmsBadge }}</div>
+      <div class="cell-label">{{ dmsChannel?.name }} · {{ dmsChannel?.kind }}</div>
     </div>
-    <div class="camera-cell" :class="{ 'has-warning': hasADASWarning }">
-      <video v-if="adasVideoReady" class="video-feed" :src="adasVideoPath" autoplay muted loop playsinline></video>
-      <canvas v-else ref="adasRef"></canvas>
-      <div class="video-badge">可接入真实 ADAS 视频</div>
-      <div class="cell-label">ADAS 前方路况</div>
+
+    <div class="camera-cell" :class="{ 'has-warning': hasADASWarning, fallback: adasState === 'fallback' }">
+      <video
+        ref="adasVideoRef"
+        class="video-feed"
+        :class="{ hidden: adasState === 'fallback' }"
+        muted
+        autoplay
+        playsinline
+      />
+      <canvas ref="adasRef" :class="{ hidden: adasState !== 'fallback' }"></canvas>
+      <div class="video-badge" :class="adasState">{{ adasBadge }}</div>
+      <div class="cell-label">{{ adasChannel?.name }} · {{ adasChannel?.kind }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import flvjs from 'flv.js'
 import { drawDMS, drawADAS } from '../../utils/canvas-drawings'
+import { SAMPLE_VIDEO_CHANNELS } from '../../data/sample-telemetry'
 import { useSimulator } from '../../data/simulator'
+import type { SampleVideoChannel } from '../../data/sample-telemetry'
+
+type VideoState = 'loading' | 'ready' | 'fallback'
 
 const { state } = useSimulator()
 const dmsRef = ref<HTMLCanvasElement | null>(null)
 const adasRef = ref<HTMLCanvasElement | null>(null)
-const dmsVideoPath = '/videos/dms-driver.mp4'
-const adasVideoPath = '/videos/adas-road.mp4'
-const dmsVideoReady = ref(false)
-const adasVideoReady = ref(false)
+const dmsVideoRef = ref<HTMLVideoElement | null>(null)
+const adasVideoRef = ref<HTMLVideoElement | null>(null)
+const dmsState = ref<VideoState>('loading')
+const adasState = ref<VideoState>('loading')
+const players: flvjs.Player[] = []
 let frameId: number
 let tick = 0
 let resizeObserver: ResizeObserver | null = null
 
-const vehicle = computed(() => state.vehicles.find(v => v.id === state.selectedVehicleId))
+const dmsChannel = SAMPLE_VIDEO_CHANNELS.find(channel => channel.id === 'cab-front')
+const adasChannel = SAMPLE_VIDEO_CHANNELS.find(channel => channel.id === 'front-road')
+const vehicle = computed(() => state.vehicles.find(v => v.id === state.selectedVehicleId) || state.vehicles[0])
 
 const hasDMSWarning = computed(() =>
   state.activeScenario.id >= 4 || state.warnings.some(w => w.vehicleId === state.selectedVehicleId && !w.handled)
@@ -40,13 +63,74 @@ const hasADASWarning = computed(() =>
   state.activeScenario.id >= 3 || state.warnings.some(w => w.vehicleId === state.selectedVehicleId && !w.handled)
 )
 
-async function checkVideo(path: string) {
-  try {
-    const res = await fetch(path, { method: 'HEAD' })
-    return res.ok
-  } catch {
-    return false
+const dmsBadge = computed(() => badgeText(dmsState.value))
+const adasBadge = computed(() => badgeText(adasState.value))
+
+flvjs.LoggingControl.applyConfig({
+  enableDebug: false,
+  enableVerbose: false,
+  enableInfo: false,
+  enableWarn: false,
+  enableError: true,
+})
+
+function badgeText(videoState: VideoState) {
+  if (videoState === 'ready') return '真实 FLV 已接入'
+  if (videoState === 'fallback') return '视频加载失败 · 模拟兜底'
+  return '真实视频加载中'
+}
+
+function initFlvPlayer(channel: SampleVideoChannel | undefined, video: HTMLVideoElement | null, stateRef: typeof dmsState) {
+  if (!channel || !video) {
+    stateRef.value = 'fallback'
+    return
   }
+
+  video.muted = true
+  video.volume = 0
+
+  const replay = () => {
+    video.currentTime = 0
+    void video.play().catch(() => undefined)
+  }
+  const markReady = () => {
+    stateRef.value = 'ready'
+    void video.play().catch(() => undefined)
+  }
+  const markFallback = () => {
+    stateRef.value = 'fallback'
+  }
+
+  video.addEventListener('loadeddata', markReady)
+  video.addEventListener('canplay', markReady)
+  video.addEventListener('ended', replay)
+  video.addEventListener('error', markFallback)
+
+  if (!flvjs.isSupported()) {
+    stateRef.value = 'fallback'
+    return
+  }
+
+  const player = flvjs.createPlayer(
+    {
+      type: 'flv',
+      url: channel.url,
+      isLive: false,
+      hasAudio: false,
+      hasVideo: true,
+    },
+    {
+      enableWorker: false,
+      lazyLoad: false,
+      autoCleanupSourceBuffer: true,
+    },
+  )
+
+  player.on(flvjs.Events.ERROR, markFallback)
+  player.attachMediaElement(video)
+  player.load()
+  players.push(player)
+  void video.play().catch(() => undefined)
 }
 
 function prepareCanvas(canvas: HTMLCanvasElement) {
@@ -69,11 +153,11 @@ function prepareCanvas(canvas: HTMLCanvasElement) {
 function animate() {
   tick++
   const plate = vehicle.value?.plate
-  if (!dmsVideoReady.value && dmsRef.value) {
+  if (dmsState.value === 'fallback' && dmsRef.value) {
     const prepared = prepareCanvas(dmsRef.value)
     if (prepared) drawDMS(prepared.ctx, prepared.width, prepared.height, tick, plate)
   }
-  if (!adasVideoReady.value && adasRef.value) {
+  if (adasState.value === 'fallback' && adasRef.value) {
     const prepared = prepareCanvas(adasRef.value)
     if (prepared) drawADAS(prepared.ctx, prepared.width, prepared.height, tick, plate)
   }
@@ -81,8 +165,10 @@ function animate() {
 }
 
 onMounted(async () => {
-  dmsVideoReady.value = await checkVideo(dmsVideoPath)
-  adasVideoReady.value = await checkVideo(adasVideoPath)
+  await nextTick()
+  initFlvPlayer(dmsChannel, dmsVideoRef.value, dmsState)
+  initFlvPlayer(adasChannel, adasVideoRef.value, adasState)
+
   resizeObserver = new ResizeObserver(() => {
     if (dmsRef.value) prepareCanvas(dmsRef.value)
     if (adasRef.value) prepareCanvas(adasRef.value)
@@ -95,6 +181,13 @@ onMounted(async () => {
 onUnmounted(() => {
   cancelAnimationFrame(frameId)
   resizeObserver?.disconnect()
+  players.forEach(player => {
+    player.pause()
+    player.unload()
+    player.detachMediaElement()
+    player.destroy()
+  })
+  players.length = 0
 })
 </script>
 
@@ -118,12 +211,19 @@ onUnmounted(() => {
   border-color: #facc15;
   box-shadow: 0 0 10px rgba(250,204,21,0.24);
 }
+.camera-cell.fallback {
+  border-color: rgba(244,63,94,0.42);
+}
 .camera-cell canvas,
 .video-feed {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  background: #030712;
+}
+.hidden {
+  display: none;
 }
 .video-badge {
   position: absolute;
@@ -137,14 +237,26 @@ onUnmounted(() => {
   color: #7dd3fc;
   font-size: 10px;
 }
+.video-badge.ready {
+  border-color: rgba(34,197,94,0.34);
+  color: #86efac;
+}
+.video-badge.fallback {
+  border-color: rgba(244,63,94,0.36);
+  color: #fecaca;
+}
 .cell-label {
   position: absolute;
   bottom: 4px;
   left: 6px;
+  max-width: calc(100% - 12px);
   font-size: 11px;
   color: #cbd5e1;
   background: rgba(8,13,24,0.76);
   padding: 2px 8px;
   border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

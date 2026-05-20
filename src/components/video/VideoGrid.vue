@@ -79,6 +79,14 @@ const videoRefs = new Map<string, HTMLVideoElement>()
 const players = new Map<string, flvjs.Player>()
 const cleanupFns: (() => void)[] = []
 
+flvjs.LoggingControl.applyConfig({
+  enableDebug: false,
+  enableVerbose: false,
+  enableInfo: false,
+  enableWarn: false,
+  enableError: true,
+})
+
 const activeChannel = computed(() => {
   return channels.find(channel => channel.id === activeChannelId.value) || channels[0]
 })
@@ -119,9 +127,11 @@ function initPlayers() {
         type: 'flv',
         url: channel.url,
         isLive: false,
+        hasAudio: false,
+        hasVideo: true,
       },
       {
-        enableWorker: true,
+        enableWorker: false,
         lazyLoad: false,
         autoCleanupSourceBuffer: true,
       },
