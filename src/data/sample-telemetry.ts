@@ -39,6 +39,8 @@ export interface SampleVideoChannel {
   focus: string
 }
 
+const publicAssetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+
 export const SAMPLE_TRACK_OVERVIEW = {
   "title": "冀A1V139_历史轨迹(2026-05-08_07-07-35至2026-05-08_16-03-27)",
   "plate": "冀A1V139",
@@ -2435,42 +2437,42 @@ export const SAMPLE_VIDEO_CHANNELS: SampleVideoChannel[] = [
     "id": "cab-front",
     "name": "正驾驶室",
     "kind": "DMS 驾驶员状态",
-    "url": "/videos/正驾驶室摄像头数据.flv",
+    "url": publicAssetUrl("videos/正驾驶室摄像头数据.flv"),
     "focus": "疲劳/分心/接打电话"
   },
   {
     "id": "cab-side",
     "name": "侧驾驶室",
     "kind": "驾驶室侧向视角",
-    "url": "/videos/侧驾驶室摄像头数据.flv",
+    "url": publicAssetUrl("videos/侧驾驶室摄像头数据.flv"),
     "focus": "手部动作/安全带/押运交互"
   },
   {
     "id": "front-road",
     "name": "车外前摄像头",
     "kind": "ADAS 前向路况",
-    "url": "/videos/车外前摄像头数据.flv",
+    "url": publicAssetUrl("videos/车外前摄像头数据.flv"),
     "focus": "车距/施工/道路拥堵"
   },
   {
     "id": "rear-road",
     "name": "车外后摄像头",
     "kind": "车外后向视角",
-    "url": "/videos/车外后摄像头数据.flv",
+    "url": publicAssetUrl("videos/车外后摄像头数据.flv"),
     "focus": "跟车距离/后向风险"
   },
   {
     "id": "tank-top",
     "name": "罐体顶部",
     "kind": "罐体状态监测",
-    "url": "/videos/罐体顶部摄像头数据.flv",
+    "url": publicAssetUrl("videos/罐体顶部摄像头数据.flv"),
     "focus": "阀门/罐口/装卸异常"
   },
   {
     "id": "tank-right",
     "name": "罐体右侧",
     "kind": "侧方盲区/罐体",
-    "url": "/videos/罐体右侧摄像头数据.flv",
+    "url": publicAssetUrl("videos/罐体右侧摄像头数据.flv"),
     "focus": "右转盲区/侧翻风险"
   }
 ]
